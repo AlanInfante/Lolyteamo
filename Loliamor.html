@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Loli ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff1f5;
+      --bg-2: #ffe4ec;
+      --bg-3: #ffd1e0;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --accent: #fb7185;
+      --text-dark: #4c0519;
+      --text-muted: #881337;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      color: var(--text-dark);
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Fondo decorativo sutil */
+    .bg-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.22), transparent 70%);
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow.top {
+      top: -90px;
+      left: -70px;
+    }
+
+    .bg-glow.bottom {
+      bottom: -90px;
+      right: -70px;
+    }
+
+    /* Tarjeta principal */
+    .main-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow:
+        0 20px 45px -15px rgba(225, 29, 72, 0.2),
+        0 6px 18px -6px rgba(136, 19, 55, 0.08);
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffe4e6;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 34px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -6px rgba(225, 29, 72, 0.5);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      box-shadow: 0 16px 32px -6px rgba(225, 29, 72, 0.6);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(76, 5, 25, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Caja del Modal */
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f7 100%);
+      border: 2px solid #fecdd3;
+      border-radius: 30px;
+      padding: 40px 28px 32px;
+      text-align: center;
+      box-shadow:
+        0 28px 60px -12px rgba(136, 19, 55, 0.35),
+        0 0 0 6px rgba(255, 255, 255, 0.35);
+      transform: scale(0.84) translateY(18px);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 25;
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .close-icon {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #ffe4e6;
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .close-icon:hover {
+      background: #fecdd3;
+      transform: rotate(90deg);
+    }
+
+    .heart-hero {
+      font-size: 3.4rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: heartbeat 1.3s infinite ease-in-out;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.85rem, 5.5vw, 2.35rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .modal-text {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-hearts {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -5px rgba(225, 29, 72, 0.45);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-hearts:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #e11d48, #be123c);
+    }
+
+    .btn-hearts:active {
+      transform: scale(0.96);
+    }
+
+    .btn-close {
+      background: #ffe4e6;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-close:hover {
+      background: #fecdd3;
+    }
+
+    /* Corazones flotantes */
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 30;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 12px 26px -6px rgba(225, 29, 72, 0.5), 0 0 0 0 rgba(244, 63, 94, 0.35);
+      }
+      50% {
+        box-shadow: 0 14px 30px -6px rgba(225, 29, 72, 0.6), 0 0 0 12px rgba(244, 63, 94, 0);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      18% {
+        transform: scale(1.18);
+      }
+      34% {
+        transform: scale(0.96);
+      }
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(var(--drift, 0px)) rotate(var(--rot, 25deg)) scale(1.15);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow top"></div>
+  <div class="bg-glow bottom"></div>
+
+  <main class="main-card">
+    <div class="badge">✨ Una sorpresita para vos</div>
+    <h1>Apretá un botón</h1>
+    <p class="subtitle">Tengo algo muy lindo que decirte...</p>
+    <button id="openModalBtn" class="btn-primary" type="button">
+      <span>Apretá acá</span>
+      <span>❤️</span>
+    </button>
+  </main>
+
+  <div id="loveModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button id="closeIconBtn" class="close-icon" type="button" aria-label="Cerrar">✕</button>
+      <div class="heart-hero">💖</div>
+      <h2 id="modalTitle" class="modal-title">Loli te amo muchísimo</h2>
+      <p class="modal-text">Sos lo más lindo que tengo, hoy y siempre ❤️</p>
+      <div class="modal-actions">
+        <button id="moreHeartsBtn" class="btn-hearts" type="button">Mandar más corazones 💕</button>
+        <button id="closeModalBtn" class="btn-close" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openModalBtn = document.getElementById('openModalBtn');
+    const loveModal = document.getElementById('loveModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const closeIconBtn = document.getElementById('closeIconBtn');
+    const moreHeartsBtn = document.getElementById('moreHeartsBtn');
+
+    const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '💘', '🥰'];
+    let heartInterval = null;
+
+    function spawnHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+      const startLeft = Math.random() * 94 + 3;
+      const size = Math.random() * 18 + 18;
+      const duration = Math.random() * 2.2 + 2.8;
+      const drift = (Math.random() - 0.5) * 140;
+      const rot = (Math.random() - 0.5) * 70;
+
+      heart.style.left = `${startLeft}vw`;
+      heart.style.fontSize = `${size}px`;
+      heart.style.animationDuration = `${duration}s`;
+      heart.style.setProperty('--drift', `${drift}px`);
+      heart.style.setProperty('--rot', `${rot}deg`);
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000 + 100);
+    }
+
+    function burstHearts(count = 18) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(spawnHeart, i * 75);
+      }
+    }
+
+    function openModal() {
+      loveModal.classList.add('active');
+      burstHearts(24);
+      if (!heartInterval) {
+        heartInterval = setInterval(spawnHeart, 340);
+      }
+    }
+
+    function closeModal() {
+      loveModal.classList.remove('active');
+      if (heartInterval) {
+        clearInterval(heartInterval);
+        heartInterval = null;
+      }
+    }
+
+    openModalBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    closeIconBtn.addEventListener('click', closeModal);
+    moreHeartsBtn.addEventListener('click', () => burstHearts(22));
+
+    loveModal.addEventListener('click', (e) => {
+      if (e.target === loveModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && loveModal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
